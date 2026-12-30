@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isidor101 City - download</title><meta name="theme-color" content="#050810">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0a0e17;color:#eef2f8;font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:640px;margin:0 auto;padding:9vh 20px 60px}h1{font-size:clamp(36px,9vw,58px);line-height:1.02;letter-spacing:.01em;margin:0 0 8px}p{margin:0 0 20px;color:#b9c3d4}a.b{display:block;text-decoration:none;color:#eef2f8;background:#151c2b;border:1px solid #2a344a;border-radius:13px;padding:16px 18px;margin:0 0 11px}a.b b{display:block;font-size:20px}a.b span{color:#b9c3d4;font-size:16px}a.p{background:#ffcc33;border-color:#ffcc33;color:#141414}a.p span{color:#3b3210}a:focus-visible{outline:3px solid #fff;outline-offset:2px}h2{font-size:20px;margin:28px 0 6px}ul{margin:0;padding-left:20px;color:#d5dceb}</style></head><body><main>
+<h1>Isidor101 City</h1><p id="v">Open-world city game. Free, no account needed.</p>
+<a class="b" id="w" hidden><b>Windows</b><span>Download the installer (.exe). Windows may warn you, because the game is not signed: More info, then Run anyway.</span></a>
+<a class="b" id="m" hidden><b>Mac with Apple chip (M1 or newer)</b><span>Unzip it and open the game. The first time: System Settings, Privacy and Security, Open Anyway.</span></a>
+<a class="b" id="i" hidden><b>Mac with Intel chip</b><span>For older Macs. The first time: System Settings, Privacy and Security, Open Anyway.</span></a>
+<a class="b" id="l" hidden><b>Linux</b><span>Download the AppImage, allow it to run as a program, then open it.</span></a>
+<div id="n"></div></main><script>
+const R=(()=>{const h=location.hostname.match(/^([\w-]+)\.github\.io$/);return h?'https://github.com/'+h[1]+'/'+(location.pathname.split('/')[1]||h[0]):''})();
+fetch('update.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(u=>{document.getElementById('v').textContent='Version '+u.v+(u.date?' from '+u.date:'')+'. Everybody needs the same version to play together.';if(u.notes&&u.notes.length){const n=document.getElementById('n'),h=document.createElement('h2'),l=document.createElement('ul');h.textContent='What is new';u.notes.forEach(t=>{const i=document.createElement('li');i.textContent=t;l.append(i)});n.append(h,l)}}).catch(()=>{});
+// the two programs are shown once they are in the releases of the repository
+if(R)fetch(R.replace('https://github.com/','https://api.github.com/repos/')+'/releases/latest').then(r=>r.ok?r.json():null).then(j=>{for(const a of j&&j.assets||[]){const e=/\.exe$/i.test(a.name)?'w':/\.AppImage$/i.test(a.name)?'l':/mac-apple/i.test(a.name)?'m':/mac-intel/i.test(a.name)?'i':'';if(e){const x=document.getElementById(e);x.href=a.browser_download_url;x.hidden=false}}}).catch(()=>{});
+</script></body></html>
